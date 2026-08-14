@@ -16,32 +16,32 @@ export const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur-md">
-      <div className="container-site flex items-center justify-between gap-4 py-3 md:py-4">
+      <div className="container-site flex items-center justify-between gap-3 py-3 md:gap-4 md:py-4">
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-3"
+          className="group flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3"
           onClick={() => setOpen(false)}
         >
           <img
-            src="/images/logo-mark.svg"
-            alt=""
+            src="/images/logo-tc.png"
+            alt={siteConfig.name}
             width={44}
             height={44}
-            className="h-11 w-11 shrink-0 rounded-xl"
+            className="h-10 w-10 shrink-0 rounded-xl object-cover sm:h-11 sm:w-11"
           />
           <span className="min-w-0">
-            <span className="block font-display text-[1.35rem] font-extrabold leading-none tracking-tight text-navy transition-colors group-hover:text-navy-soft md:text-[1.7rem]">
-              {siteConfig.name}
+            <span className="block whitespace-nowrap font-display text-[1.05rem] font-extrabold leading-none tracking-tight text-navy transition-colors group-hover:text-navy-soft sm:text-[1.35rem] md:text-[1.7rem]">
+              Transporte Coletivo BR
             </span>
-            <span className="mt-1 block text-xs tracking-[0.14em] text-muted uppercase">
-              Mobilidade urbana em foco
+            <span className="mt-1 block whitespace-nowrap text-[0.65rem] tracking-[0.08em] text-muted uppercase sm:text-xs sm:tracking-[0.14em]">
+              Mobilidade Urbana em Foco
             </span>
           </span>
         </Link>
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center border border-line bg-sand text-navy md:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-line bg-sand text-navy md:hidden"
           aria-expanded={open}
           aria-controls="site-nav"
           aria-label={open ? "Fechar menu" : "Abrir menu"}

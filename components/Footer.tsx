@@ -10,7 +10,13 @@ export const Footer = () => {
       <div className="container-site grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl font-bold tracking-tight flex items-center gap-3">
-            <img src="/images/logo-mark.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
+            <img
+              src="/images/logo-tc.png"
+              alt=""
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-xl object-cover"
+            />
             {siteConfig.name}
           </p>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/75">

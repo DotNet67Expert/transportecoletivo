@@ -18,7 +18,7 @@ export const siteConfig = {
 
 export const navItems = [
   { href: "/", label: "Página Inicial" },
-  { href: "/noticias/", label: "Notícias do Transporte" },
+  { href: "/noticias/", label: "Notícias" },
   { href: "/quem-somos/", label: "Quem Somos" },
   { href: "/historia/", label: "História" },
   { href: "/blog/", label: "Blog" },

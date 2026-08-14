@@ -18,35 +18,34 @@ export default function HomePage() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(105deg, rgba(6,31,50,0.92) 0%, rgba(10,47,74,0.78) 48%, rgba(6,31,50,0.45) 100%), url('/images/hero-bus.jpg')",
+              "linear-gradient(105deg, rgba(6,31,50,0.88) 0%, rgba(10,47,74,0.72) 48%, rgba(6,31,50,0.4) 100%), url('/images/hero-capa.jpg')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         />
-        <div className="container-site relative grid min-h-[78vh] items-end gap-8 py-14 md:min-h-[86vh] md:py-20">
-          <div className="max-w-3xl animate-rise">
+        <div className="container-site relative grid min-h-[52vh] items-end gap-6 py-10 md:min-h-[58vh] md:py-14">
+          <div className="max-w-3xl animate-rise rounded-2xl bg-navy-deep/35 p-5 backdrop-blur-[2px] sm:p-7 md:bg-transparent md:p-0 md:backdrop-blur-0">
             <p className="font-display text-sm tracking-[0.22em] text-amber-bright uppercase">
               Portal de mobilidade urbana
             </p>
-            <h1 className="mt-4 font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-paper md:text-7xl">
-              {siteConfig.name}
+            <h1 className="mt-3 whitespace-nowrap font-display text-[1.85rem] font-extrabold leading-none tracking-tight text-paper sm:text-4xl md:text-6xl lg:text-7xl">
+              Transporte Coletivo BR
             </h1>
-            <div className="animate-accent-line mt-5 h-1 w-28 bg-amber" />
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/85 md:text-lg">
-              Notícias, guias e história do transporte coletivo no Brasil — com foco em
-              informação clara, navegação rápida e conteúdo preparado para monetização
-              responsável.
+            <div className="animate-accent-line mt-4 h-1 w-28 bg-amber" />
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/90 md:text-lg">
+              Informações e conteúdo sobre Mobilidade, Transporte Coletivo, Cidades,
+              História, Curiosidades e Viagens
             </p>
-            <div className="mt-8 flex flex-wrap gap-3 animate-rise-delay">
+            <div className="mt-6 flex flex-wrap gap-3 animate-rise-delay">
               <Link
                 href="/noticias/"
-                className="bg-amber px-5 py-3 font-display text-sm font-semibold tracking-wide text-navy-deep transition hover:bg-amber-bright"
+                className="rounded-lg bg-amber px-5 py-3 font-display text-sm font-semibold tracking-wide text-navy-deep transition hover:bg-amber-bright"
               >
                 Ver notícias
               </Link>
               <Link
                 href="/blog/"
-                className="border border-paper/40 px-5 py-3 font-display text-sm tracking-wide text-paper transition hover:border-amber hover:text-amber-bright"
+                className="rounded-lg border border-paper/40 px-5 py-3 font-display text-sm tracking-wide text-paper transition hover:border-amber hover:text-amber-bright"
               >
                 Explorar o blog
               </Link>
@@ -64,7 +63,7 @@ export default function HomePage() {
           <div>
             <p className="font-display text-xs tracking-[0.18em] text-amber uppercase">Destaque</p>
             <h2 className="mt-2 font-display text-3xl font-bold text-navy md:text-4xl">
-              Notícias do Transporte
+              Notícias
             </h2>
           </div>
           <Link href="/noticias/" className="hidden text-sm text-navy underline-offset-4 hover:underline md:inline">

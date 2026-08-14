@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { ArticleCard } from "@/components/ArticleCard";
-import { siteConfig } from "@/lib/site";
 import { getArticles } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Notícias do Transporte",
+  title: "Notícias",
   description:
-    "Cobertura e análises sobre transporte coletivo, tarifas, infraestrutura, eletromobilidade e inovação no Brasil.",
+    "Acompanhe as principais informações sobre transporte público, trânsito, infraestrutura e mobilidade.",
 };
 
 export default function NoticiasPage() {
@@ -16,23 +15,16 @@ export default function NoticiasPage() {
   return (
     <div className="container-site py-10 md:py-14">
       <header className="max-w-3xl">
-        <p className="font-display text-xs tracking-[0.18em] text-amber uppercase">
-          Notícias do Transporte
-        </p>
+        <p className="font-display text-xs tracking-[0.18em] text-amber uppercase">Notícias</p>
         <h1 className="mt-3 font-display text-4xl font-bold text-navy md:text-5xl">
-          Cobertura do transporte coletivo
+          Informação que move você.
+          <span className="mt-2 block text-[1.65rem] font-semibold leading-snug text-navy-soft md:text-3xl">
+            Do trajeto diário às grandes transformações das cidades.
+          </span>
         </h1>
         <p className="mt-4 text-muted">
-          Conteúdo editorial curado para o portal, alinhado às publicações da página{" "}
-          <a
-            href={siteConfig.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-navy underline underline-offset-3"
-          >
-            TransporteColetivoBR no Facebook
-          </a>
-          .
+          Acompanhe as principais informações sobre transporte público, trânsito,
+          infraestrutura e mobilidade.
         </p>
       </header>
 

@@ -76,7 +76,7 @@ Texto do artigo...
 ## Menu do site
 
 - Página Inicial
-- Notícias do Transporte
+- Notícias
 - Quem Somos
 - História
 - Blog
