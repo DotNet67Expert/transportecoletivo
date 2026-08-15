@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# local portable PHP
+/tools/php/
+/tools/php.zip
+
 # production
 /build
 

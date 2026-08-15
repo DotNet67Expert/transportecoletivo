@@ -57,7 +57,8 @@ export const ContactForm = () => {
           rows={5}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          className="w-full resize-y border border-line bg-sand px-3 py-2 text-ink outline-none focus:border-amber"
+          placeholder={`Os emails enviados por aqui, deverão ser direcionados para:\n\n${siteConfig.email}`}
+          className="w-full resize-y border border-line bg-sand px-3 py-2 text-ink outline-none placeholder:text-muted focus:border-amber"
         />
       </div>
       <button

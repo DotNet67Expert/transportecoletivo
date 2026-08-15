@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { AdSlot } from "@/components/AdSlot";
+import { RemoteArticle } from "@/components/BlogRemotePost";
 import { Markdown } from "@/components/Markdown";
 import { formatDate, getArticle, getArticleSlugs } from "@/lib/content";
 
@@ -32,7 +31,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 export default async function BlogDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const article = getArticle("blog", slug);
-  if (!article) notFound();
+  if (!article) return <RemoteArticle />;
 
   return (
     <article className="container-site py-10 md:py-14">
@@ -50,10 +49,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
         <p className="mt-4 text-muted">{article.description}</p>
         <p className="mt-4 text-sm text-muted">{formatDate(article.date)}</p>
       </header>
-
-      <div className="mt-8 max-w-3xl">
-        <AdSlot slot="1000000006" />
-      </div>
 
       <div className="mt-8 max-w-3xl">
         <Markdown content={article.content} />

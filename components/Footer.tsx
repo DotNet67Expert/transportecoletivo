@@ -20,8 +20,7 @@ export const Footer = () => {
             {siteConfig.name}
           </p>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/75">
-            Conteúdo sobre transporte coletivo, mobilidade urbana, tarifas, rotas,
-            sustentabilidade e inovações no Brasil.
+            {siteConfig.description}
           </p>
           <div className="mt-5">
             <SocialLinks variant="footer" />
@@ -67,16 +66,22 @@ export const Footer = () => {
                 {siteConfig.email}
               </a>
             </li>
+            <li>
+              <a
+                href="/admin/"
+                className="inline-flex rounded-md bg-amber px-3 py-1.5 font-display text-sm font-semibold text-navy-deep transition hover:bg-amber-bright"
+              >
+                Entrar no painel
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-2 py-4 text-xs text-paper/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {siteConfig.name}. Todos os direitos reservados.
-          </p>
-          <p>Site preparado para monetização com Google AdSense.</p>
+          <p>© {year} {siteConfig.name}. Todos os direitos reservados.</p>
+          <p className="max-w-xl sm:text-right">{siteConfig.verse}</p>
         </div>
       </div>
     </footer>

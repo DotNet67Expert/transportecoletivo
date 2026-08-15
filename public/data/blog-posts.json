@@ -1,0 +1,35 @@
+[
+    {
+        "slug": "news-test",
+        "title": "News test",
+        "description": "test",
+        "date": "2026-08-15",
+        "category": "News",
+        "cover": "/uploads/blog/news-test-9ecf6e40.png",
+        "content": "test",
+        "type": "blog",
+        "published": true
+    },
+    {
+        "slug": "transporte-coletivo",
+        "title": "Transporte Coletivo",
+        "description": "1232453",
+        "date": "2026-08-15",
+        "category": "Blog",
+        "cover": "/uploads/blog/transporte-coletivo-6ca03c54.png",
+        "content": "Transporte Coletivo\r\n Transporte Coletivo\r\nTransporte Coletivo\r\nTransporte Coletivo",
+        "type": "blog",
+        "published": true
+    },
+    {
+        "slug": "new-blog-test",
+        "title": "New blog test",
+        "description": "1232453",
+        "date": "2026-08-14",
+        "category": "Blog",
+        "cover": "/uploads/blog/new-blog-test-3cef93b1.png",
+        "content": "What is public transportation and why does it structure cities?\r\nWhat is public transportation and why does it structure cities?",
+        "type": "blog",
+        "published": true
+    }
+]

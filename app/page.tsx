@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { AdSlot } from "@/components/AdSlot";
-import { ArticleCard } from "@/components/ArticleCard";
+import { BlogFeed } from "@/components/BlogFeed";
+import { HomeNoticias } from "@/components/HomeNoticias";
 import { SocialLinks } from "@/components/SocialLinks";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getArticles, getFeaturedArticle } from "@/lib/content";
@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site";
 export default function HomePage() {
   const featured = getFeaturedArticle();
   const noticias = getArticles("noticias").filter((item) => item.slug !== featured?.slug).slice(0, 4);
-  const blog = getArticles("blog").slice(0, 3);
+  const blog = getArticles("blog");
 
   return (
     <>
@@ -29,7 +29,7 @@ export default function HomePage() {
               Portal de mobilidade urbana
             </p>
             <h1 className="mt-3 whitespace-nowrap font-display text-[1.85rem] font-extrabold leading-none tracking-tight text-paper sm:text-4xl md:text-6xl lg:text-7xl">
-              Transporte Coletivo BR
+              {siteConfig.name}
             </h1>
             <div className="animate-accent-line mt-4 h-1 w-28 bg-amber" />
             <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/90 md:text-lg">
@@ -54,10 +54,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="container-site py-6">
-        <AdSlot slot="1000000001" format="horizontal" />
-      </div>
-
       <section className="container-site py-8 md:py-12">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
@@ -71,19 +67,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          {featured ? <ArticleCard article={featured} variant="featured" /> : null}
-          <div className="border border-line bg-paper/70 px-5">
-            {noticias.map((article) => (
-              <ArticleCard key={article.slug} article={article} variant="compact" />
-            ))}
-            <div className="py-4 md:hidden">
-              <Link href="/noticias/" className="text-sm text-navy underline">
-                Ver todas as notícias
-              </Link>
-            </div>
-          </div>
-        </div>
+        <HomeNoticias featured={featured} sideArticles={noticias} />
       </section>
 
       <section className="border-y border-line bg-sand/70">
@@ -128,25 +112,18 @@ export default function HomePage() {
             Ver blog
           </Link>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          {blog.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
-          ))}
-        </div>
+        <BlogFeed initialArticles={blog} limit={3} />
       </section>
 
       <section className="container-site pb-14">
         <div className="grid gap-6 border border-line bg-navy px-6 py-8 text-paper md:grid-cols-[1.4fr_auto] md:items-center md:px-10">
           <div>
-            <h2 className="font-display text-2xl font-bold md:text-3xl">Fale com a equipe</h2>
-            <p className="mt-2 text-paper/80">
-              Dúvidas, sugestões de pauta ou parcerias: chame no WhatsApp {siteConfig.whatsappDisplay}.
-            </p>
+            <h2 className="font-display text-2xl font-bold uppercase tracking-wide md:text-3xl">
+              Fale Conosco
+            </h2>
+            <p className="mt-2 text-paper/80">Parcerias, sugestão de pautas e dúvidas</p>
           </div>
           <WhatsAppButton />
-        </div>
-        <div className="mt-6">
-          <AdSlot slot="1000000002" format="horizontal" />
         </div>
       </section>
     </>

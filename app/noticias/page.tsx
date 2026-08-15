@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { AdSlot } from "@/components/AdSlot";
-import { ArticleCard } from "@/components/ArticleCard";
+import { NoticiasFeed } from "@/components/BlogFeed";
 import { getArticles } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -29,13 +28,7 @@ export default function NoticiasPage() {
       </header>
 
       <div className="mt-8">
-        <AdSlot slot="1000000003" />
-      </div>
-
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {articles.map((article) => (
-          <ArticleCard key={article.slug} article={article} />
-        ))}
+        <NoticiasFeed initialArticles={articles} />
       </div>
     </div>
   );

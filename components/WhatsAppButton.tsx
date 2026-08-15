@@ -6,7 +6,7 @@ type WhatsAppButtonProps = {
 };
 
 export const WhatsAppButton = ({
-  label = "Falar no WhatsApp",
+  label = "WhatsApp",
   className = "",
 }: WhatsAppButtonProps) => {
   return (

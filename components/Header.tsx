@@ -31,7 +31,7 @@ export const Header = () => {
           />
           <span className="min-w-0">
             <span className="block whitespace-nowrap font-display text-[1.05rem] font-extrabold leading-none tracking-tight text-navy transition-colors group-hover:text-navy-soft sm:text-[1.35rem] md:text-[1.7rem]">
-              Transporte Coletivo BR
+              {siteConfig.name}
             </span>
             <span className="mt-1 block whitespace-nowrap text-[0.65rem] tracking-[0.08em] text-muted uppercase sm:text-xs sm:tracking-[0.14em]">
               Mobilidade Urbana em Foco
@@ -78,6 +78,13 @@ export const Header = () => {
               </Link>
             );
           })}
+          <a
+            href="/admin/"
+            onClick={() => setOpen(false)}
+            className="mt-2 rounded-lg bg-amber px-3 py-2 text-center font-display text-sm font-semibold tracking-wide text-navy-deep transition hover:bg-amber-bright md:mt-0 md:ml-2"
+          >
+            Publicar
+          </a>
         </nav>
       </div>
     </header>

@@ -11,7 +11,6 @@
   --ink: #15202b;
   --muted: #5a6570;
   --line: #d9d2c5;
-  --ad-bg: #ece7dc;
   --background: var(--paper);
   --foreground: var(--ink);
 }
@@ -29,7 +28,6 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-ad-bg: var(--ad-bg);
   --font-sans: var(--font-literata), Georgia, serif;
   --font-display: var(--font-sora), "Segoe UI", sans-serif;
 }

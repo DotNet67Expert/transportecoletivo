@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { ArticleMeta } from "@/lib/content";
-import { formatDate } from "@/lib/content";
+import type { ArticleMeta } from "@/lib/articles";
+import { formatDate } from "@/lib/articles";
 
 type ArticleCardProps = {
   article: ArticleMeta;

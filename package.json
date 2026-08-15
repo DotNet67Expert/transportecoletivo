@@ -6,7 +6,9 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "admin:setup": "node scripts/setup-php.cjs",
+    "admin": "node scripts/run-admin.cjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

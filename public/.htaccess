@@ -10,6 +10,10 @@ Options -Indexes
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
+  # Blog / Notícias published from /admin/ (no prebuilt HTML folder)
+  RewriteRule ^blog/([^/]+)/?$ /blog/ver/index.html [L]
+  RewriteRule ^noticias/([^/]+)/?$ /noticias/ver/index.html [L]
+
   # Optional: redirect extensionless requests to trailing slash folders
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+)$ $1.html [L]

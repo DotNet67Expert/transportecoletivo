@@ -1,13 +1,15 @@
 export const siteConfig = {
-  name: "Transporte Coletivo BR",
-  shortName: "TCBR",
+  name: "Transporte Coletivo",
+  shortName: "TC",
   description:
-    "Portal de conteúdo sobre transporte coletivo no Brasil: notícias, guias, história, tarifas, rotas, sustentabilidade e inovações no setor.",
+    "Conteúdo sobre transporte coletivo, mobilidade urbana, tarifas, rotas, sustentabilidade e inovações no Brasil e no mundo.",
   url: "https://transportecoletivo.com",
   locale: "pt_BR",
   whatsapp: "+5541987101428",
   whatsappDisplay: "+55 41 98710-1428",
-  email: "contato@transportecoletivobr.com.br",
+  email: "contato@transportecoletivo.com",
+  verse:
+    "Disse-lhe Jesus: Não te tenho dito que, se creres, verás a glória de Deus? João 11:40",
   social: {
     facebook: "https://www.facebook.com/TransporteColetivoBR/",
     instagram: "https://www.instagram.com/transportecoletivobr/",

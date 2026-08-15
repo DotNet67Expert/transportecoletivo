@@ -1,23 +1,10 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import type { Article, ArticleMeta, ContentType } from "@/lib/articles";
 
-export type ContentType = "noticias" | "blog";
-
-export type ArticleMeta = {
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
-  category: string;
-  cover: string;
-  featured?: boolean;
-  type: ContentType;
-};
-
-export type Article = ArticleMeta & {
-  content: string;
-};
+export type { Article, ArticleMeta, ContentType } from "@/lib/articles";
+export { formatDate } from "@/lib/articles";
 
 const contentRoot = path.join(process.cwd(), "content");
 
@@ -78,15 +65,4 @@ export const getFeaturedArticle = (): ArticleMeta | null => {
 export const getLatestArticles = (limit = 6): ArticleMeta[] => {
   const combined = [...getArticles("noticias"), ...getArticles("blog")];
   return combined.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, limit);
-};
-
-export const formatDate = (date: string) => {
-  const parsed = new Date(date);
-  if (Number.isNaN(parsed.getTime())) return date;
-
-  return new Intl.DateTimeFormat("pt-BR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  }).format(parsed);
 };

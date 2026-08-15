@@ -7,6 +7,7 @@ Portal Next.js (exportação estática) sobre transporte coletivo, preparado par
 - Next.js (App Router) + TypeScript
 - Tailwind CSS v4
 - Conteúdo em Markdown (`content/noticias`, `content/blog`)
+- Painel PHP em `/admin/` para publicar **Notícias** e **Blog** (texto + imagem) no Hostinger
 - `output: 'export'` → pasta `out/` pronta para upload
 
 ## Desenvolvimento
@@ -17,6 +18,30 @@ npm run dev
 ```
 
 Abra [http://localhost:3000](http://localhost:3000).
+
+## Testar o admin do blog no computador
+
+O `npm run dev` **não** executa PHP. Para criar/editar/apagar posts localmente:
+
+```bash
+npm run admin:setup
+```
+
+Depois, **dois terminais**:
+
+```bash
+npm run admin
+```
+
+```bash
+npm run dev
+```
+
+1. Admin CRUD: [http://localhost:8080/admin/](http://localhost:8080/admin/)
+2. Usuário `admin` / senha `ColetivoAdmin2026`
+3. Site (lista + post): [http://localhost:3000/blog/](http://localhost:3000/blog/)
+
+Os arquivos gravados ficam em `public/data/blog-posts.json` e `public/uploads/blog/`.
 
 ## Build estático
 
@@ -41,7 +66,29 @@ Os arquivos finais ficam em `out/`.
 - Formulário de contato abre o cliente de e-mail (`mailto:`). WhatsApp usa `wa.me`.
 - Credenciais de hospedagem **nunca** devem ficar no repositório.
 
-## Como publicar nova notícia ou post
+## Admin (cliente)
+
+O cliente publica **Notícias** e **Blog** direto no site (Hostinger + PHP): título, texto e imagem. Não precisa de GitHub nem de novo `npm run build` para cada publicação.
+
+- URL: `https://transportecoletivo.com/admin/`
+- No site: botão amarelo **Publicar** no menu (topo) ou **Entrar no painel** no rodapé
+- Usuário: `admin`
+- Senha inicial: `ColetivoAdmin2026` (trocar depois em `admin/config.php`)
+
+### Depois do deploy
+
+1. Confirme que o site é **PHP/HTML** (não Node.js).
+2. Envie o conteúdo de `out/` para `public_html` (incluindo as pastas `admin/`, `data/` e `uploads/`).
+3. No File Manager, permissão de escrita em:
+   - `public_html/data/`
+   - `public_html/uploads/blog/`
+4. Abra `/admin/`, entre e clique **+ Nova notícia** ou **+ Novo post do blog**.
+
+O conteúdo aparece na hora em **Notícias** ou **Blog** (e na home).
+
+Para mudar a senha: gere o SHA-256 da nova senha e substitua `password_sha256` em `public/admin/config.php`.
+
+## Como publicar via Markdown (opcional / desenvolvedor)
 
 1. Crie um arquivo `.md` em `content/noticias/` ou `content/blog/`.
 2. Use o frontmatter:
@@ -67,7 +114,7 @@ Texto do artigo...
 - [x] Conteúdo original substancial (notícias + blog)
 - [x] Site responsivo e navegação clara
 - [x] `ads.txt` placeholder em `public/ads.txt`
-- [x] Espaços reservados de anúncio (`AdSlot`)
+- [x] Layout estático pronto para Hostinger / AdSense
 - [ ] Colocar o domínio real no ar com HTTPS
 - [ ] Substituir `ca-pub-XXXXXXXXXXXXXXXX` pelo ID AdSense real
 - [ ] Atualizar `ads.txt` com a linha oficial do Google
